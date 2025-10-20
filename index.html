@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Lengkap Burp Suite di Windows</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #grey;
+            color: black;
+            padding: 10px;
+            text-align: center;
+        }
+        .container {
+            max-width: 12000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #007bff;
+        }
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+        ol {
+            margin-left: 20px;
+        }
+        .step {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 5px solid #007bff;
+            background-color: #f9f9f9;
+        }
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Panduan Lengkap: Menggunakan Burp Suite di Windows</h1>
+        <p>Penjelasan Step-by-Step untuk Pemula hingga Profesional</p>
+    </header>
+    
+    <div class="container">
+        <section id="introduction">
+            <h2>Pengenalan Burp Suite</h2>
+            <p>Burp Suite adalah alat pengujian keamanan web yang kuat, dikembangkan oleh PortSwigger. Ini digunakan untuk menganalisis dan memanipulasi lalu lintas HTTP/HTTPS antara browser dan server web. Di Windows, Burp Suite tersedia dalam versi Community (gratis) dan Professional (berbayar). Panduan ini fokus pada penggunaan di Windows, dengan penjelasan lengkap untuk memahami konsep dasar hingga lanjutan.</p>
+            <div class="note">
+                <strong>Catatan:</strong> Burp Suite harus digunakan secara etis, hanya pada aplikasi yang Anda miliki izin untuk menguji. Penggunaan ilegal dapat melanggar hukum.
+            </div>
+        </section>
+        
+        <section id="requirements">
+            <h2>Persyaratan Sistem</h2>
+            <ul>
+                <li>Sistem Operasi: Windows 10 atau lebih baru (64-bit direkomendasikan).</li>
+                <li>Java Runtime Environment (JRE) versi 8 atau lebih tinggi. Unduh dari <a href="https://www.oracle.com/java/technologies/javase-jre8-downloads.html" target="_blank">situs resmi Oracle</a>.</li>
+                <li>Browser web seperti Chrome atau Firefox untuk integrasi.</li>
+                <li>Burp Suite Community Edition (gratis) dari <a href="https://portswigger.net/burp/communitydownload" target="_blank">PortSwigger</a>.</li>
+            </ul>
+        </section>
+        
+        <section id="installation">
+            <h2>Langkah 1: Instalasi Burp Suite</h2>
+            <ol>
+                <li>Unduh installer Burp Suite dari situs resmi PortSwigger.</li>
+                <li>Jalankan file installer (.exe) dan ikuti wizard instalasi. Pilih lokasi instalasi default atau sesuaikan.</li>
+                <li>Setelah instalasi, pastikan Java sudah terinstal dengan menjalankan perintah <code>java -version</code> di Command Prompt.</li>
+                <li>Luncurkan Burp Suite dari menu Start atau desktop shortcut.</li>
+            </ol>
+            <div class="note">
+                <strong>Tips:</strong> Jika ada error Java, instal JRE terlebih dahulu dan restart sistem.
+            </div>
+        </section>
+        
+        <section id="configuration">
+            <h2>Langkah 2: Konfigurasi Awal</h2>
+            <div class="step">
+                <h3>Memulai Burp Suite</h3>
+                <p>Setelah meluncurkan, pilih "Temporary project" untuk sesi sementara atau "New project on disk" untuk menyimpan proyek.</p>
+            </div>
+            <div class="step">
+                <h3>Mengatur Proxy Listener</h3>
+                <ol>
+                    <li>Buka tab "Proxy" > "Options".</li>
+                    <li>Pastikan ada listener pada 127.0.0.1:8080 (default).</li>
+                    <li>Jika perlu, tambahkan listener baru dengan klik "Add" dan atur IP/Port.</li>
+                </ol>
+            </div>
+            <div class="step">
+                <h3>Konfigurasi Browser</h3>
+                <ol>
+                    <li>Di browser (misal Chrome), buka Settings > Advanced > System > Open proxy settings.</li>
+                    <li>Atur proxy manual: HTTP Proxy: 127.0.0.1, Port: 8080.</li>
+                    <li>Unduh dan instal CA Certificate Burp dari <a href="http://burp" target="_blank">http://burp</a> (di browser yang sudah di-proxy) untuk mendukung HTTPS.</li>
+                </ol>
+            </div>
+        </section>
+        
+        <section id="basic-usage">
+            <h2>Langkah 3: Penggunaan Dasar</h2>
+            <div class="step">
+                <h3>Intercepting Traffic</h3>
+                <p>Dengan proxy aktif, buka tab "Proxy" > "Intercept". Klik "Intercept is on" untuk menangkap request. Edit request di panel kiri, lalu "Forward" atau "Drop".</p>
+            </div>
+            <div class="step">
+                <h3>Menggunakan Repeater</h3>
+                <ol>
+                    <li>Kirim request dari Intercept ke Repeater (klik kanan > Send to Repeater).</li>
+                    <li>Di tab "Repeater", edit request dan klik "Send" untuk melihat response.</li>
+                </ol>
+                <p>Ini berguna untuk menguji parameter seperti SQL injection atau XSS.</p>
+            </div>
+            <div class="step">
+                <h3>Scanner (Versi Professional)</h3>
+                <p>Jika menggunakan Professional, gunakan tab "Scanner" untuk pemindaian otomatis kerentanan. Pilih target dan mulai scan.</p>
+            </div>
+        </section>
+        
+        <section id="advanced-features">
+            <h2>Langkah 4: Fitur Lanjutan</h2>
+            <div class="step">
+                <h3>Burp Intruder</h3>
+                <p>Untuk brute-force atau fuzzing: Kirim request ke Intruder, atur payload positions, dan pilih attack type (e.g., Sniper). Jalankan untuk menguji input.</p>
+            </div>
+            <div class="step">
+                <h3>Burp Collaborator</h3>
+                <p>Untuk mendeteksi kerentanan out-of-band, gunakan Collaborator untuk generate payload unik dan monitor interaksi.</p>
+            </div>
+            <div class="step">
+                <h3>Extensions</h3>
+                <p>Instal ekstensi dari BApp Store di tab "Extender" untuk fitur tambahan seperti logging atau decoding.</p>
+            </div>
+        </section>
+        
+        <section id="troubleshooting">
+            <h2>Troubleshooting Umum</h2>
+            <ul>
+                <li><strong>Proxy tidak bekerja:</strong> Pastikan firewall Windows mengizinkan port 8080, atau jalankan Burp sebagai administrator.</li>
+                <li><strong>HTTPS error:</strong> Pastikan CA certificate terinstal dengan benar di browser.</li>
+                <li><strong>Performance lambat:</strong> Kurangi scope di tab "Target" untuk fokus pada domain tertentu.</li>
+            </ul>
+        </section>
+        
+        <section id="best-practices">
+            <h2>Praktik Terbaik</h2>
+            <ul>
+                <li>Selalu dapatkan izin tertulis sebelum menguji aplikasi orang lain.</li>
+                <li>Gunakan Burp dalam lingkungan virtual (VM) untuk isolasi.</li>
+                <li>Backup konfigurasi dan proyek secara berkala.</li>
+                <li>Pelajari dokumentasi resmi di <a href="https://portswigger.net/burp/documentation" target="_blank">PortSwigger Docs</a>.</li>
+            </ul>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Panduan Burp Suite ©SXYZ RAFF V2.</p>
+    </footer>
+</body>
+</html>
